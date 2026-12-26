@@ -76,7 +76,7 @@ func (l *Logger) Crit(args ...interface{}) {
 }
 
 // Error logs a message at ErrorLevel with no fields. The message is formed
-// from args in the manner of fmt.Sprint.
+// from args in the manner of fmt.Sprint."
 func (l *Logger) Error(args ...interface{}) {
 	entry := &Entry{
 		logger: l,
