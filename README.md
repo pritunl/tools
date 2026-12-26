@@ -1,6 +1,6 @@
 # pritunl/tools: Pritunl tools package
 
-Common libraries used in Pritunl golang codebases
+Shared libraries used across Pritunl codebases with no external dependencies.
 
 ### Errors
 
