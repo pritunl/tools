@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/pacur/pacur/tuix"
+	"github.com/pritunl/tools/tui"
 )
 
 func livePage(app *tui.App) *tui.Page {

@@ -7,7 +7,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/pacur/pacur/tuix"
+	"github.com/pritunl/tools/tui"
 )
 
 func main() {

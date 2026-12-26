@@ -3,7 +3,7 @@ package main
 import (
 	"testing"
 
-	"github.com/pacur/pacur/tuix"
+	"github.com/pritunl/tools/tui"
 )
 
 func TestGalleryNavigation(t *testing.T) {

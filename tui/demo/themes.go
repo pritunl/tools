@@ -1,7 +1,7 @@
 package main
 
 import (
-	"github.com/pacur/pacur/tuix"
+	"github.com/pritunl/tools/tui"
 )
 
 // A modal has its own shortcuts. Reuse this binding inside the form.

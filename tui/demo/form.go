@@ -3,7 +3,7 @@ package main
 import (
 	"strings"
 
-	"github.com/pacur/pacur/tuix"
+	"github.com/pritunl/tools/tui"
 )
 
 // The gallery owns the saved values. Each modal edits its own copy.

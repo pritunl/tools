@@ -1,7 +1,7 @@
 package main
 
 import (
-	"github.com/pacur/pacur/tuix"
+	"github.com/pritunl/tools/tui"
 )
 
 func dialogsPage(app *tui.App) *tui.Page {
