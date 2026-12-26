@@ -28,7 +28,14 @@ func (a *App) helpEntries(menu bool) []helpEntry {
 	add := func(s Shortcut, action *Shortcut, lowPriority bool) {
 		var names []string
 		var key Key
-		for _, path := range s.paths() {
+		paths := s.paths()
+		if paths[0][0] == KeyEsc && len(paths[0]) == 1 {
+			for _, k := range a.opts.BackKeys {
+				paths = append(paths, []Key{k})
+			}
+		}
+
+		for _, path := range paths {
 			if text && (path[0].printable() || len(path) > 1) {
 				continue
 			}

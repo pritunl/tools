@@ -1,6 +1,7 @@
 package tui
 
 import (
+	"context"
 	"strings"
 	"testing"
 	"time"
@@ -321,4 +322,84 @@ func TestShortcutValidation(t *testing.T) {
 			t.Fatal("accepted invalid binding")
 		}
 	}
+}
+
+// TestBackKeys leaves whatever Esc leaves with another key.
+func TestBackKeys(t *testing.T) {
+	input := &Input{Label: "Name"}
+	check := &Checkbox{Label: "Active"}
+	view := &TextView{Text: "one\ntwo"}
+	app := New(&Options{
+		BackKeys: []Key{Char('q'), KeyF10},
+	})
+
+	h, err := app.Headless(context.Background(), &Page{
+		Title: "First",
+		Body:  view,
+	}, 80, 24)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer h.Close()
+
+	shows := func(what string, want bool) {
+		t.Helper()
+		if strings.Contains(h.Text(), what) != want {
+			t.Fatalf("%q shown %t:\n%s", what, !want, h.Text())
+		}
+	}
+
+	offers := func(entry string) {
+		t.Helper()
+		if !strings.Contains(helpText(app), entry) {
+			t.Fatalf("no %q in the help:\n%s", entry, helpText(app))
+		}
+	}
+
+	// Nothing is behind the first page, the session goes on.
+	h.Press(Char('q'))
+	if !h.Running() {
+		t.Fatal("the first page was left")
+	}
+
+	for _, open := range []func(){
+		app.ShowHelp,
+		func() { app.Message("Note", "text") },
+		func() { app.Confirm("Sure", "text", nil) },
+	} {
+		for _, key := range []Key{KeyEsc, Char('q'), KeyF10} {
+			open()
+			h.Press(key)
+			if h.Dialog() != nil {
+				t.Fatalf("%s left a dialog:\n%s", key, h.Text())
+			}
+		}
+	}
+
+	// The search of a view is cleared before the page is left.
+	app.Push(&Page{Title: "Second", Body: &TextView{Text: "a\nb"}})
+	h.Press(Char('/'))
+	h.Type("q\n")
+	shows("No match", true)
+	h.Press(Char('q'))
+	shows("No match", false)
+	shows("Second", true)
+	h.Press(Char('q'))
+	shows("First", true)
+
+	// A letter in a field, the way out beside it. The draft is asked
+	// about, and that question is left the same way.
+	app.OpenModal(&Form{Title: "Edit", Fields: []Field{input, check}})
+	offers("Esc/F10 Close")
+	h.Type("q")
+	if input.Value() != "q" {
+		t.Fatalf("typed %q", input.Value())
+	}
+	h.Press(KeyTab)
+	offers("Esc/q/F10 Close")
+	h.Press(Char('q'))
+	shows("Unsaved changes", true)
+	h.Press(Char('q'))
+	shows("Unsaved changes", false)
+	shows("Edit", true)
 }

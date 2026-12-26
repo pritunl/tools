@@ -136,6 +136,10 @@ calls `OnSuccess` on the UI goroutine. `Form.Width` sets the width of a
 modal form. The labels of the fields of a form share one column, and a
 hint or an error that does not fit its row wraps below it.
 
+`Options.BackKeys` names further keys that act as Esc everywhere, in
+dialogs, pickers and the search of a view too. A printable one, `q` for
+example, stays a character while text is typed.
+
 `app.SetFormSubmitKey(tui.KeyF2)` makes F2 submit the focused form,
 including from a text field. The form's normal validation and save
 button label apply. Use `TableStyle.RowCursor: On` to distinguish a

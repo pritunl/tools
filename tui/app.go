@@ -16,6 +16,9 @@ import (
 // Options configures a session. Nil feature switches use profile defaults.
 // Set Width or Height to override unreliable TTY dimensions. FrameInterval
 // controls output pacing independently of the profile and animations.
+// BackKeys are further keys that act as Esc everywhere, dialogs and
+// pickers included. A printable one stays a character while text is
+// typed.
 type Options struct {
 	Title             string
 	Profile           Profile
@@ -33,6 +36,7 @@ type Options struct {
 	EscapeTimeout     time.Duration
 	SequenceTimeout   time.Duration
 	Shortcuts         []Shortcut
+	BackKeys          []Key
 	OnKey             func(KeyEvent) bool
 	OnResize          func(width, height int)
 	OnMouse           func(MouseEvent) bool

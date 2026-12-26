@@ -227,6 +227,22 @@ func (a *App) scopes() []handlers {
 	return result
 }
 
+// isBack reports whether a key stands for Esc. The keys of a sequence
+// that has begun belong to it.
+func (a *App) isBack(k Key, text bool) bool {
+	if len(a.pending.prefix) > 0 || text && k.printable() {
+		return false
+	}
+
+	for _, back := range a.opts.BackKeys {
+		if back == k && k != 0 {
+			return true
+		}
+	}
+
+	return false
+}
+
 func (a *App) dispatch(event Event) {
 	scopes := a.scopes()
 	if len(scopes) == 0 {
@@ -264,6 +280,10 @@ func (a *App) dispatch(event Event) {
 	}
 
 	e := event.KeyEvent
+	if a.isBack(e.Key, scopes[0].text) {
+		e = KeyEsc.event()
+	}
+
 	if e.Key == Ctrl('l') {
 		a.resize()
 		return
