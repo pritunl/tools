@@ -1,7 +1,7 @@
 // Package tui provides retained, full-screen terminal applications on
-// Linux. One App owns the event loop, terminal, pages and dialogs for a
-// session. Call control methods only on the UI goroutine. Use App.Post
-// to transfer immutable snapshots from workers.
+// Linux and macOS. One App owns the event loop, terminal, pages and
+// dialogs for a session. Call control methods only on the UI goroutine.
+// Use App.Post to transfer immutable snapshots from workers.
 package tui
 
 import (

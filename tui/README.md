@@ -1,8 +1,8 @@
 # tui
 
-Build full-screen Linux terminal applications with one Go import and the
-standard library. Each application owns the interactive terminal for one
-session. Pages and dialogs share its event loop.
+Build full-screen terminal applications for Linux and macOS with one Go
+import and the standard library. Each application owns the interactive
+terminal for one session. Pages and dialogs share its event loop.
 
 ## Try the demo
 
@@ -256,5 +256,5 @@ CGO_ENABLED=0 go vet ./tui/...
 CGO_ENABLED=0 go list -deps -test -f '{{if not .Standard}}{{.ImportPath}}{{end}}' ./tui/...
 ```
 
-The Linux terminal tests use pseudo-terminals. The dependency listing
+The terminal tests use pseudo-terminals. The dependency listing
 should contain only the package, demo and their test variants.
